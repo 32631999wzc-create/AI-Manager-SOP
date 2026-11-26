@@ -245,6 +245,8 @@ PyYAML
 
 本仓库提供 Skill、随 Skill 安装的参考资料和产品文档。回归测试、独立示例、评测和验收记录由同级私有验证仓库 [AI-Manager-SOP-validation](https://github.com/32631999wzc-create/AI-Manager-SOP-validation) 维护，访问需相应仓库权限。
 
+[本地 PRD 执行器](runtime/README.md)提供可选的命令行工作流，支持候选稿校验、人工交审、任务恢复与预算控制。需要时可显式启用记忆检索。Skill 仍可按上文独立安装。
+
 - 项目地址：[AI-Manager-SOP](https://github.com/32631999wzc-create/AI-Manager-SOP)
 - 最新版本：[Releases](https://github.com/32631999wzc-create/AI-Manager-SOP/releases)
 - License：[MIT](LICENSE)

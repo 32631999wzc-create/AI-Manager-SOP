@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-product-copilot:protocol:1.0",
+  "$defs": {
+    "Text": {"type": "string", "minLength": 1},
+    "Texts": {"type": "array", "items": {"$ref": "#/$defs/Text"}},
+    "Hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "SourceRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["uri", "sha256", "locator", "observed_at"],
+      "properties": {
+        "uri": {"type": "string", "format": "uri", "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]+$"},
+        "sha256": {"$ref": "#/$defs/Hash"},
+        "locator": {"$ref": "#/$defs/Text"},
+        "observed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "Sources": {"type": "array", "items": {"$ref": "#/$defs/SourceRef"}},
+    "Scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "requested_scope", "excluded_scope", "expected_deliverables", "ownership_boundary"],
+      "properties": {
+        "mode": {"enum": ["FULL_PROJECT", "PARTIAL_PROJECT"]},
+        "requested_scope": {"$ref": "#/$defs/Texts"},
+        "excluded_scope": {"$ref": "#/$defs/Texts"},
+        "expected_deliverables": {"$ref": "#/$defs/Texts"},
+        "ownership_boundary": {"$ref": "#/$defs/Texts"}
+      }
+    },
+    "TaskInput": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "project_id", "task_id", "goal", "assignment_scope", "source_refs", "constraints"],
+      "properties": {
+        "schema_version": {"const": "1.0"},
+        "project_id": {"$ref": "#/$defs/Text"}, "task_id": {"$ref": "#/$defs/Text"},
+        "goal": {"$ref": "#/$defs/Text"}, "assignment_scope": {"$ref": "#/$defs/Scope"},
+        "source_refs": {"$ref": "#/$defs/Sources"}, "constraints": {"$ref": "#/$defs/Texts"},
+        "session_id": {"$ref": "#/$defs/Text"}, "baseline_ref": {"$ref": "#/$defs/SourceRef"}
+      }
+    },
+    "TaskContext": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "task_id", "source_versions", "instructions", "selected_refs", "context_tokens", "tools"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "task_id": {"$ref": "#/$defs/Text"},
+        "source_versions": {"$ref": "#/$defs/Sources"}, "instructions": {"$ref": "#/$defs/Texts"},
+        "selected_refs": {"$ref": "#/$defs/Sources"}, "context_tokens": {"type": "integer", "minimum": 0},
+        "tools": {"$ref": "#/$defs/Texts"}, "summary_ref": {"$ref": "#/$defs/SourceRef"},
+        "omitted_refs": {"$ref": "#/$defs/Sources"}
+      }
+    },
+    "ToolCall": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "call_id", "run_id", "tool_name", "tool_version", "arguments", "timeout_ms"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "call_id": {"$ref": "#/$defs/Text"},
+        "run_id": {"$ref": "#/$defs/Text"}, "tool_name": {"$ref": "#/$defs/Text"},
+        "tool_version": {"$ref": "#/$defs/Text"}, "arguments": {"type": "object"},
+        "timeout_ms": {"type": "integer", "minimum": 1}, "idempotency_key": {"$ref": "#/$defs/Text"}
+      }
+    },
+    "ErrorResponse": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "code", "category", "message", "retryable"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "code": {"$ref": "#/$defs/Text"},
+        "category": {"enum": ["INPUT", "CONTRACT", "INFRASTRUCTURE", "PERMISSION", "BUDGET"]},
+        "message": {"$ref": "#/$defs/Text"}, "retryable": {"type": "boolean"},
+        "path": {"type": "string"}, "details_ref": {"$ref": "#/$defs/Text"}
+      }
+    },
+    "ToolResult": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "call_id", "status", "duration_ms"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "call_id": {"$ref": "#/$defs/Text"},
+        "status": {"enum": ["SUCCESS", "ERROR"]}, "duration_ms": {"type": "number", "minimum": 0},
+        "data_ref": {"$ref": "#/$defs/SourceRef"}, "output_hash": {"$ref": "#/$defs/Hash"},
+        "error": {"$ref": "#/$defs/ErrorResponse"}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "SUCCESS"}}, "required": ["data_ref", "output_hash"], "not": {"required": ["error"]}},
+        {"properties": {"status": {"const": "ERROR"}}, "required": ["error"], "not": {"anyOf": [{"required": ["data_ref"]}, {"required": ["output_hash"]}]}}
+      ]
+    },
+    "BudgetUsage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["total_tokens", "reserved_tokens", "llm_calls", "tool_calls", "steps"],
+      "properties": {
+        "total_tokens": {"type": "integer", "minimum": 0}, "reserved_tokens": {"type": "integer", "minimum": 0},
+        "llm_calls": {"type": "integer", "minimum": 0}, "tool_calls": {"type": "integer", "minimum": 0},
+        "steps": {"type": "integer", "minimum": 0}
+      }
+    },
+    "WorkflowState": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "run_id", "task_id", "workflow_version", "phase", "revision", "attempt", "budget_usage"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "run_id": {"$ref": "#/$defs/Text"}, "task_id": {"$ref": "#/$defs/Text"},
+        "workflow_version": {"$ref": "#/$defs/Text"},
+        "phase": {"enum": ["INPUT_VALIDATION", "CONTEXT_RETRIEVAL", "TASK_EXECUTION", "OUTPUT_VALIDATION", "WAITING_REVIEW", "MEMORY_UPDATE", "COMPLETED", "BLOCKED_INPUT", "CONTRACT_FAIL", "INFRA_BLOCKED", "BUDGET_BLOCKED"]},
+        "revision": {"type": "integer", "minimum": 0}, "attempt": {"type": "integer", "minimum": 1},
+        "budget_usage": {"$ref": "#/$defs/BudgetUsage"},
+        "checkpoint_ref": {"$ref": "#/$defs/SourceRef"}, "pending_review_ref": {"$ref": "#/$defs/SourceRef"}
+      }
+    },
+    "Deliverable": {
+      "type": "object", "additionalProperties": false, "required": ["name", "source_ref"],
+      "properties": {"name": {"$ref": "#/$defs/Text"}, "source_ref": {"$ref": "#/$defs/SourceRef"}}
+    },
+    "SkillOutput": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "task_id", "outcome", "deliverables", "source_refs", "assumptions", "unresolved_items"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "task_id": {"$ref": "#/$defs/Text"},
+        "outcome": {"enum": ["EXECUTE", "VERIFY", "REUSE", "BLOCKED"]},
+        "deliverables": {"type": "array", "items": {"$ref": "#/$defs/Deliverable"}},
+        "source_refs": {"$ref": "#/$defs/Sources"}, "assumptions": {"$ref": "#/$defs/Texts"},
+        "unresolved_items": {"$ref": "#/$defs/Texts"}, "decision_proposals": {"$ref": "#/$defs/Sources"},
+        "memory_candidates": {"$ref": "#/$defs/Sources"}
+      }
+    },
+    "MemoryScope": {
+      "type": "object", "additionalProperties": false, "required": ["user_id", "project_id"],
+      "properties": {"user_id": {"$ref": "#/$defs/Text"}, "project_id": {"$ref": "#/$defs/Text"}}
+    },
+    "MemoryRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "id", "layer", "scope", "content_ref", "provenance", "trust", "created_at"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "id": {"$ref": "#/$defs/Text"}, "layer": {"enum": ["L1", "L2", "L3"]},
+        "scope": {"$ref": "#/$defs/MemoryScope"}, "content_ref": {"$ref": "#/$defs/SourceRef"},
+        "provenance": {"$ref": "#/$defs/Sources", "minItems": 1},
+        "trust": {"enum": ["CANDIDATE", "APPROVED", "INVALIDATED"]},
+        "created_at": {"type": "string", "format": "date-time"}, "expires_at": {"type": "string", "format": "date-time"},
+        "supersedes": {"$ref": "#/$defs/Text"}, "owner": {"$ref": "#/$defs/Text"}
+      }
+    },
+    "Check": {
+      "type": "object", "additionalProperties": false, "required": ["name", "verdict", "message"],
+      "properties": {"name": {"$ref": "#/$defs/Text"}, "verdict": {"enum": ["PASS", "FAIL", "NOT_EVALUATED"]}, "message": {"type": "string"}}
+    },
+    "EvaluationResult": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "evaluation_id", "run_id", "evaluator_version", "verdict", "checks"],
+      "properties": {
+        "schema_version": {"const": "1.0"}, "evaluation_id": {"$ref": "#/$defs/Text"}, "run_id": {"$ref": "#/$defs/Text"},
+        "evaluator_version": {"$ref": "#/$defs/Text"}, "verdict": {"enum": ["PASS", "CONTRACT_FAIL", "INFRA_BLOCKED", "REVIEW_REQUIRED"]},
+        "checks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Check"}},
+        "scores": {"type": "object", "additionalProperties": {"type": "number"}},
+        "human_feedback_ref": {"$ref": "#/$defs/SourceRef"}
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-product-copilot:evaluation-observation:1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "case_id": {"type": "string", "minLength": 1},
+    "valid_task": {"type": "boolean"},
+    "completed": {"type": "boolean"},
+    "schema_first_pass": {"type": "boolean"},
+    "human_accepted": {"type": ["boolean", "null"]},
+    "duration_ms": {"type": ["number", "null"], "minimum": 0},
+    "cost_usd": {"type": ["number", "null"], "minimum": 0},
+    "tokens": {"type": "integer", "minimum": 0},
+    "tool_calls": {"type": "integer", "minimum": 0},
+    "tool_success": {"type": "integer", "minimum": 0},
+    "recovery_attempted": {"type": "boolean"},
+    "recovery_success": {"type": "boolean"}
+  },
+  "dependentRequired": {
+    "tool_calls": ["tool_success"],
+    "tool_success": ["tool_calls"],
+    "recovery_success": ["recovery_attempted"]
+  }
+}
