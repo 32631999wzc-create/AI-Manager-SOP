@@ -243,6 +243,8 @@ Python 3.10+
 PyYAML
 ~~~
 
+本仓库提供 Skill、随 Skill 安装的参考资料和产品文档。回归测试、独立示例、评测和验收记录由同级私有验证仓库 [AI-Manager-SOP-validation](https://github.com/32631999wzc-create/AI-Manager-SOP-validation) 维护，访问需相应仓库权限。
+
 - 项目地址：[AI-Manager-SOP](https://github.com/32631999wzc-create/AI-Manager-SOP)
 - 最新版本：[Releases](https://github.com/32631999wzc-create/AI-Manager-SOP/releases)
 - License：[MIT](LICENSE)

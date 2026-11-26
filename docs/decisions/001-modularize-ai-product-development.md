@@ -4,7 +4,7 @@
 
 按 Preserve semantics → Split by responsibility → Add routing → Remove duplication → Validate 执行。来源为用户提供的完整 SKILL.md，共 945 行，SHA-256：0db07435d169006990aeeabdecbb4b9f09210a00390a76d78ffb516e0ca18ace。
 
-该完整源文件此前未存在于 Git 历史，仓库只有 ai-product-sop 占位文件。本次将外部源文模块化导入 ai-product-development，首次导入时保留历史占位目录（随后由远程提交 592d974 删除，本次接受该删除），不将目录占位误报为被重构的完整旧版本。源文未重复提交，指纹与逐行归属保存在 [迁移清单](../../tests/ai-product-development/migration-manifest.json)。
+该完整源文件此前未存在于 Git 历史，仓库只有 ai-product-sop 占位文件。本次将外部源文模块化导入 ai-product-development，首次导入时保留历史占位目录（随后由远程提交 592d974 删除，本次接受该删除），不将目录占位误报为被重构的完整旧版本。源文未重复提交，指纹与逐行归属保存在 [迁移清单](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/migration-manifest.json)。
 
 ## 原 section → canonical location
 
@@ -133,7 +133,7 @@
 
 ### 全部源标题逐项映射
 
-以下包含每个原始标题；父章节列出其子章节涉及的位置，逐条规则归属以迁移清单为准。机器可核验版本见 [section-migration.json](../../tests/ai-product-development/section-migration.json)。行号来自固定 945 行源文，不依赖用户下载路径。
+以下包含每个原始标题；父章节列出其子章节涉及的位置，逐条规则归属以迁移清单为准。机器可核验版本见 [section-migration.json](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/section-migration.json)。行号来自固定 945 行源文，不依赖用户下载路径。
 
 | 源行 | 旧 Section / 标题 | 新 canonical location（相对 Skill） |
 |---|---|---|
@@ -212,4 +212,4 @@
 
 补全逐标题映射时发现首次迁移清单用相同文本匹配归属，导致 `id`、`version`、短状态枚举、主流程节点标签等被归到其他章节的同文行。按源章节与数据对象上下文修正 18 条 canonical_file；所有 source_sha256、canonical_sha256、frontmatter 与 schema 对象指纹不变，不重新生成源基线。清洗后不再保留与 Git diff 重复的过程清单；最终完整表与逐行归属一致。
 
-Routing Test 首轮暴露 VERIFY 机械读取和 Replan 漏读 Registry，修正仅为 Kernel 与 Replan 的加载导航；最终三组独立只读 trace 均通过。完整证据与历史 WARN/FAIL 见 [Phase 1 报告](../../tests/ai-product-development/routing/report.md)。
+Routing Test 首轮暴露 VERIFY 机械读取和 Replan 漏读 Registry，修正仅为 Kernel 与 Replan 的加载导航；最终三组独立只读 trace 均通过。完整证据与历史 WARN/FAIL 见 [Phase 1 报告](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/routing/report.md)。

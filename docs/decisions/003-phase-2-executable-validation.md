@@ -22,7 +22,7 @@
 - 8 个 Profile / Plan 组合正例。
 - 20 个定向负例，覆盖字段、枚举、版本、节点集合、依赖闭包、Gate、DAG、READY 和并行写冲突。
 - 16 项 Python 回归，包括畸形嵌套输入、非字符串集合项、最低深度、双语能力名和 trace 分类。
-- B1–B8 八个独立只读 Codex 行为 trace 全部 PASS；详细证据见 [行为报告](../../tests/ai-product-development/phase2/behavior/report.md)。
+- B1–B8 八个独立只读 Codex 行为 trace 全部 PASS；详细证据见 [行为报告](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/phase2/behavior/report.md)。
 
 ## 保留边界
 

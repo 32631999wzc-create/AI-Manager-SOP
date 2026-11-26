@@ -4,13 +4,13 @@
 
 ## 盘点节奏与证据口径
 
-在每个主要 Skill 版本收口时盘点一次；真实项目持续使用期间每季度至少复核一次。仅做只读盘点，不自动修改或退役能力。每项记录：适用 Skill 文件清单/版本、真实任务中的触发与不触发机会、实际读取的入口/方法文件、误触发与漏触发原始 trace、输入/输出 token 或可用的耗时、[产出 Rubric](../tests/ai-product-development/phase5/real-work-rubric.md)、与相邻能力的决策/输出重叠、人工 owner 及下一步。
+在每个主要 Skill 版本收口时盘点一次；真实项目持续使用期间每季度至少复核一次。仅做只读盘点，不自动修改或退役能力。每项记录：适用 Skill 文件清单/版本、真实任务中的触发与不触发机会、实际读取的入口/方法文件、误触发与漏触发原始 trace、输入/输出 token 或可用的耗时、[产出 Rubric](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/phase5/real-work-rubric.md)、与相邻能力的决策/输出重叠、人工 owner 及下一步。
 
 判断标签仅为维护决策：`保留`、`收窄触发/内容`、`合并候选`、`退役候选`、`证据不足`。某能力未出现在少量测试里，不等于低使用率。只有在有足够实际任务机会的观察期内仍长期不用，才列低使用率候选；持续误触发须有完整 trace 并排除测试器误判；合并须证明相同 gap、待解锁决策与输出合同重复，且合并后不损害触发精准性。删除/合并前检查入口、生命周期引用、模板、示例、历史报告和可恢复路径，保留决定依据。一次失误先做定点诊断，不为治理指标制造新的模型采样。
 
 ## 初次基线（2026-09-17）
 
-以下仅取 [P1 相邻边界报告](../tests/ai-product-development/phase5/p1-operation-report.md)和三类历史真实任务；P1 路由选择不等于实际专业执行，历史 93 文件版本的读取也不能证明当前 95 文件版本的产出质量。
+以下仅取 [P1 相邻边界报告](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/phase5/p1-operation-report.md)和三类历史真实任务；P1 路由选择不等于实际专业执行，历史 93 文件版本的读取也不能证明当前 95 文件版本的产出质量。
 
 | Capability | 已见证据 | 当前维护判断 |
 |---|---|---|

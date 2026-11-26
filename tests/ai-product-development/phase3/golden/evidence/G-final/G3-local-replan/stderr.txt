@@ -1,7 +1,0 @@
-2026-09-11T10:23:14.019541Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
-2026-09-11T10:23:47.466846Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (1/5 in 219ms)... turn_id=01a08ffe-3195-7c62-b9d0-4e2a027790d7 retries=1 max_retries=5 sampling_error=request timed out
-2026-09-11T10:24:02.703655Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (2/5 in 377ms)... turn_id=01a08ffe-3195-7c62-b9d0-4e2a027790d7 retries=2 max_retries=5 sampling_error=request timed out
-2026-09-11T10:24:18.096365Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (3/5 in 729ms)... turn_id=01a08ffe-3195-7c62-b9d0-4e2a027790d7 retries=3 max_retries=5 sampling_error=request timed out
-2026-09-11T10:24:33.859314Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (4/5 in 1.645s)... turn_id=01a08ffe-3195-7c62-b9d0-4e2a027790d7 retries=4 max_retries=5 sampling_error=request timed out
-2026-09-11T10:24:50.519899Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (5/5 in 2.896s)... turn_id=01a08ffe-3195-7c62-b9d0-4e2a027790d7 retries=5 max_retries=5 sampling_error=request timed out
-2026-09-11T10:25:08.432551Z  WARN codex_core::client: falling back to HTTP

@@ -17,7 +17,7 @@ Before substantial work:
 - 文档默认使用中文，文件和目录名称保持清晰、一致。
 - 正式 SOP 技能放在 `skills/ai-product-development/`，参考资料放在其 `references/` 目录。旧占位目录已在远程删除，不恢复。
 - 架构说明放在 `docs/architecture.md`，决策记录放在 `docs/decisions/`。
-- 当前技能的回归用例放在 `tests/ai-product-development/cases/`，预期行为放在对应 `expected/`；使用示例放在 `examples/ai-product-development/`。
+- 回归用例、预期行为、独立示例、评测和验收记录统一放在同级仓库 `AI-Manager-SOP-validation`。下文的 `tests/` 路径均相对于验证仓库。
 - 修改前阅读相关文件，保留已有内容；未确定的流程应明确标注为待补充。
 
 ## Skill 模块化维护
@@ -26,7 +26,7 @@ Before substantial work:
 2. 根据任务和 Kernel Router 读取相关 reference，不默认读取全部 reference。
 3. 修改规则先定位 canonical location，在该处维护，再检查路由。
 4. 不在多个文件复制详细规则；共用约束使用链接。
-5. 修改后运行 `python -B -X utf8 tests/ai-product-development/validate_structure.py`、Phase 1 测试和 `python -B -X utf8 -m unittest discover -s tests/ai-product-development -p "test_phase2*.py"` 和 `python -B -X utf8 -m unittest discover -s tests/ai-product-development -p "test_phase3*.py"`。
+5. 修改 Skill 后，在验证仓库运行 `python -B -X utf8 validate.py --product <产品仓库路径> --suite <套件>`，分别验证 structure、phase1、phase2 和 phase3。行为证据仍按下文要求单独核验。
 6. 保持目录、相对路径和内部锚点有效。
 7. 本次迁移保持原文语义；语义疑点记录到 docs/decisions，不在拆分中擅自修正。
 8. Lifecycle reference 保持统一节点合同：Purpose、Activation Conditions、Required Inputs、Capabilities、Procedure、Outputs、Completion Criteria、Dependencies、Load With、Do Not；不得恢复占位说明。

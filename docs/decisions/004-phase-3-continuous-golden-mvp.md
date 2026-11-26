@@ -37,4 +37,4 @@ Plan 是 Task 的唯一持久来源，Registry 是 Record 和 Artifact 的唯一
 
 ## 完成结果
 
-13 项 Phase 3 自动化测试和四个全新 Codex 会话全部通过。最终状态为 Plan v2、四个 Snapshot、三个 ACTIVE Artifact，Completion Criteria 返回 true。实际 trace、失败修复和回放方式见 [Golden 报告](../../tests/ai-product-development/phase3/golden/report.md)。
+13 项 Phase 3 自动化测试和四个全新 Codex 会话全部通过。最终状态为 Plan v2、四个 Snapshot、三个 ACTIVE Artifact，Completion Criteria 返回 true。实际 trace、失败修复和回放方式见 [Golden 报告](https://github.com/32631999wzc-create/AI-Manager-SOP-validation/blob/main/tests/ai-product-development/phase3/golden/report.md)。
